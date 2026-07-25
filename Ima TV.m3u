@@ -5,6 +5,9 @@ https://i24newshebrew-cdn.encoders.immergo.tv/master.m3u8
 #EXTINF:-1 tvg-id="Kan11.il@SD",KAN 11 (1080p)
 https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/kan11/live.livx/playlist.m3u8
 
+#EXTINF:-1 tvg-id="Keshet12.il@SD",Keshet 12 (1080p)
+https://mako-streaming.akamaized.net/stream/hls/live/20000821/k12makowad/profile/0/hdntl=exp=1785101856~acl=%2f*~data=hdntl~hmac=e1f15621a6489f5dd386329fda81adca62217f6be3cd8c9b184ea9da961f7c1e/profileManifest.m3u8?_uid=4e32b69d-9280-4cba-84fc-b15f242880ad&rK=b3&_did=3bda7537-0447-7e5f-bbcd-4fd9f1b2015b
+
 #EXTINF:-1 tvg-id="Channel13.il@SD",RESHET 13 (720p)
 https://d2xg1g9o5vns8m.cloudfront.net/out/v1/0855d703f7d5436fae6a9c7ce8ca5075/index.m3u8
 
