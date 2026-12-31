@@ -1,0 +1,46 @@
+name: Refresh AbbaTV playlist
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: abbatv-playlist-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore upstream HTTP validators
+        uses: actions/cache/restore@v4
+        with:
+          path: .playlist-cache/validators.json
+          key: abbatv-http-v1-${{ hashFiles('AbbaTV.m3u') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: abbatv-http-v1-${{ hashFiles('AbbaTV.m3u') }}-
+      - name: Refresh playlist URLs
+        id: refresh
+        run: python3 scripts/refresh_playlist.py AbbaTV.m3u --validators .playlist-cache/validators.json
+      - name: Commit changed stream URLs
+        shell: bash
+        run: |
+          if git diff --quiet -- AbbaTV.m3u; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- AbbaTV.m3u
+          git commit -m 'Refresh AbbaTV stream URLs'
+          git push
+      - name: Save upstream HTTP validators
+        if: steps.refresh.outputs.save_validators == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .playlist-cache/validators.json
+          key: abbatv-http-v1-${{ hashFiles('AbbaTV.m3u') }}-${{ github.run_id }}-${{ github.run_attempt }}
